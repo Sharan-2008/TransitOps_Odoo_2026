@@ -64,3 +64,4 @@ if analytics:
 
 else:
     st.info("No vehicle analytics data available.")
+
