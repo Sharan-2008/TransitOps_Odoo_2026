@@ -81,7 +81,7 @@ def create_tables():
                    'Cancelled') DEFAULT 'Draft',
                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                    FOREIGN KEY (vehicle_id) REFERENCES vehicles(vehicle_id),
-                   FOREIGN KEY (driver_id) REFERENCES users(user_id))
+                   FOREIGN KEY (driver_id) REFERENCES drivers(driver_id))
                    """)
     
 #creating drivers table
