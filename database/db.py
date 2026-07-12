@@ -74,7 +74,7 @@ def create_tables():
                    distance DECIMAL(10,2) NOT NULL,
                    start_odometer DECIMAL(12,2) NOT NULL,
                    end_odometer DECIMAL(12,2) NOT NULL,
-                   revenue DECIMAL(12,2) NOT NULL,DEFAULT 0,
+                   revenue DECIMAL(12,2) NOT NULL DEFAULT 0,
                    status ENUM('Draft',
                    'Dispatched',
                    'Completed',
@@ -95,19 +95,46 @@ def create_tables():
                    status ENUM('Available',
                     'On Trip',
                     'Off Duty',
-                    'Suspended') DEFAULT 'Available',
-                   FOREIGN KEY (user_id) REFERENCES users(user_id))
+                    'Suspended') DEFAULT 'Available')
                    """)
-     
 
+#creating fuel_logs table
+    cursor.execute("""CREATE TABLE IF NOT EXISTS fuel_logs
+                   (fuel_log_id INT AUTO_INCREMENT PRIMARY KEY,
+                   vehicle_id INT NOT NULL,
+                   trip_id INT NOT NULL,
+                   fuel_date DATE NOT NULL,
+                   fuel_quantity DECIMAL(10,2) NOT NULL,
+                   fuel_cost DECIMAL(12,2) NOT NULL,
+                   FOREIGN KEY (vehicle_id) REFERENCES vehicles(vehicle_id),
+                   FOREIGN KEY (trip_id) REFERENCES trips(trip_id))
+                   """)
+    
+#creating maintenance_logs table
+    cursor.execute("""CREATE TABLE IF NOT EXISTS maintenance_logs
+                   (maintenance_log_id INT AUTO_INCREMENT PRIMARY KEY,
+                   vehicle_id INT NOT NULL,
+                   maintenance_type VARCHAR(100) NOT NULL,
+                   description TEXT,
+                   maintenance_cost DECIMAL(12,2) NOT NULL DEFAULT 0,
+                   start_date DATE NOT NULL,
+                   end_date DATE,
+                   status ENUM('Active','Completed') DEFAULT 'Active',
+                   FOREIGN KEY (vehicle_id) REFERENCES vehicles(vehicle_id))
+                   """)
 
-
-
-
-
-
-
-
+#creating expenses table
+    cursor.execute("""CREATE TABLE IF NOT EXISTS expenses
+                   (expense_id INT AUTO_INCREMENT PRIMARY KEY,
+                   trip_id INT NOT NULL,
+                   vehicle_id INT NOT NULL,
+                   expense_type VARCHAR(100) NOT NULL,
+                   amount DECIMAL(12,2) NOT NULL,
+                   expense_date DATE NOT NULL,
+                   description TEXT,
+                   FOREIGN KEY (trip_id) REFERENCES trips(trip_id),
+                   FOREIGN KEY (vehicle_id) REFERENCES vehicles(vehicle_id))
+                   """)
 
     connection.commit()
     cursor.close()
